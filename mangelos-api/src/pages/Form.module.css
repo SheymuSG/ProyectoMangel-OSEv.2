@@ -1,0 +1,179 @@
+/*
+ * Archivo: src/pages/Form.module.css
+ * Estilos compartidos para todos los formularios (Productos, Usuarios, Login).
+ */
+
+.formContainer {
+  max-width: 42rem; /* 672px */
+  margin: 0 auto; /* Centrado */
+  background-color: #1f2937; /* gray-800 */
+  padding: 1.5rem 2rem; /* p-6 sm:p-8 */
+  border-radius: 0.75rem; /* rounded-xl */
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); /* shadow-2xl */
+  border: 1px solid #374151; /* border-gray-700 */
+}
+
+@media (min-width: 640px) {
+    .formContainer {
+        padding: 2.5rem; /* sm:p-10 */
+    }
+}
+
+.formTitle {
+  font-size: 1.5rem; /* text-2xl */
+  line-height: 2rem;
+  font-weight: 700; /* font-bold */
+  margin-bottom: 2rem; /* mb-8 */
+  color: white;
+  text-align: center;
+}
+@media (min-width: 640px) {
+    .formTitle {
+        font-size: 1.875rem; /* sm:text-3xl */
+        line-height: 2.25rem;
+    }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* space-y-6 */
+}
+
+
+.formLabel {
+  display: block;
+  font-size: 0.875rem; /* text-sm */
+  line-height: 1.25rem;
+  font-weight: 500; /* font-medium */
+  color: #d1d5db; /* gray-300 */
+  margin-bottom: 0.25rem; /* mb-1 */
+}
+
+.inputBase {
+  width: 100%;
+  padding: 0.5rem 1rem; /* px-4 py-2 */
+  margin-top: 0.25rem; /* mt-1 */
+  color: white;
+  background-color: #374151; /* gray-700 */
+  border: 1px solid #4b5563; /* border-gray-600 */
+  border-radius: 0.375rem; /* rounded-md */
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); /* shadow-sm */
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none; /* Arregla apariencia en iOS */
+  appearance: none;
+}
+.inputBase:focus {
+  border-color: #6366f1; /* indigo-500 */
+  box-shadow: 0 0 0 2px #4f46e5; /* ring-2 ring-indigo-500 */
+}
+/* Estilo para un input con error */
+.inputError {
+  border-color: #f87171; /* red-500 */
+  box-shadow: 0 0 0 1px #f87171; /* ring-1 ring-red-500 */
+}
+
+.textarea {
+
+  min-height: 100px;
+  resize: vertical;
+}
+
+.inputGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem; /* gap-6 */
+}
+@media (min-width: 640px) { /* sm */
+  .inputGrid {
+    grid-template-columns: 1fr 1fr; /* 2 columnas en pantallas pequeñas */
+  }
+}
+
+/* Para el símbolo $ del precio */
+.inputGroup {
+    position: relative;
+    margin-top: 0.25rem;
+    border-radius: 0.375rem;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+.inputAddon {
+    position: absolute;
+
+    left: 0;
+    display: flex;
+    align-items: center;
+    padding-left: 0.75rem;
+    color: #9ca3af; /* gray-400 */
+    font-size: 0.875rem;
+}
+.inputWithAddon {
+    padding-left: 1.75rem; /* pl-7 */
+    margin-top: 0; /* resetea mt-1 de inputBase */
+}
+
+.errorText {
+  color: #fca5a5; /* red-400 */
+  font-size: 0.75rem; /* text-xs */
+  margin-top: 0.25rem; /* mt-1 */
+}
+
+/* Contenedor de botones */
+.buttonContainer {
+  padding-top: 1rem; /* pt-4 */
+  display: flex;
+  justify-content: flex-end; /* Alinea a la derecha */
+}
+
+.button {
+  padding: 0.625rem 1.5rem; /* py-2.5 px-6 */
+  border-radius: 0.375rem;
+  font-weight: 700; /* font-bold */
+  transition: background-color 0.2s, opacity 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); /* shadow */
+}
+.buttonPrimary {
+  background-color: #4f46e5; /* indigo-600 */
+  color: white;
+}
+.buttonPrimary:hover {
+  background-color: #4338ca; /* indigo-700 */
+}
+.button:disabled {
+  background-color: #4338ca; /* indigo-700 (oscuro) */
+  color: #9ca3af; /* gray-400 (texto apagado) */
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  width: 1.25rem; /* h-5 w-5 */
+  height: 1.25rem;
+  margin-right: 0.75rem; /* mr-3 */
+  border: 2px solid transparent;
+  border-top-color: white;
+  border-right-color: white;
+  border-radius: 50%;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.apiError {
+  margin-bottom: 1.5rem;
+  background-color: #450a0a; /* red-900/50 */
+  border: 1px solid #7f1d1d; /* red-700 */
+  color: #fca5a5; /* red-200 */
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  text-align: center;
+}

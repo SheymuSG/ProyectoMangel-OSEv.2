@@ -1,0 +1,128 @@
+/* src/App.module.css */
+
+.appContainer {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  background-color: #1f2937; /* gray-800 */
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid #374151; /* Borde inferior sutil */
+}
+
+.navContent {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4rem;
+}
+@media (min-width: 640px) { .navContent { padding: 0 1.5rem; } }
+@media (min-width: 1024px) { .navContent { padding: 0 2rem; } }
+
+
+.brandLink {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: white;
+  transition: color 0.2s;
+  flex-shrink: 0; /* Evita que se encoja */
+}
+.brandLink:hover {
+  color: #cbd5e1; /* gray-300 */
+}
+
+.navMenu {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* Espacio reducido entre links */
+}
+@media (min-width: 768px) {
+    .navMenu {
+        gap: 1rem; /* Espacio normal en desktop */
+    }
+}
+
+
+/* --- ESTILOS DE LINK MODIFICADOS --- */
+.navLink {
+  /* Padding vertical y borde transparente para mantener altura */
+  padding: 0.5rem 0.75rem; 
+  border-bottom: 3px solid transparent; /* Borde inferior invisible */
+  border-radius: 0.25rem 0.25rem 0 0; /* Bordes redondeados solo arriba */
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+  color: #d1d5db; /* gray-300 */
+  white-space: nowrap;
+}
+.navLink:hover {
+  background-color: #374151; /* gray-700 */
+  border-bottom-color: #4b5563; /* Borde sutil en hover */
+  color: white;
+}
+.navLinkActive {
+  /* Borde inferior índigo brillante para el link activo */
+  border-bottom-color: #6366f1; /* indigo-500 */
+  color: white;
+}
+/* --- FIN ESTILOS LINK --- */
+
+
+.buttonBase {
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.15s, box-shadow 0.15s;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.buttonDanger {
+  background-color: #dc2626; /* red-600 */
+  color: white;
+}
+.buttonDanger:hover {
+  background-color: #b91c1c; /* red-700 */
+}
+
+.userInfo {
+  color: #9ca3af; /* gray-400 */
+  font-size: 0.875rem;
+  margin-left: 1rem;
+  white-space: nowrap;
+}
+@media (max-width: 640px) { .userInfo { display: none; } }
+
+.mainContent {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 2rem 1rem;
+  flex-grow: 1;
+}
+@media (min-width: 640px) { .mainContent { padding: 2rem 1.5rem; } }
+@media (min-width: 1024px) { .mainContent { padding: 2rem 2rem; } }
+
+.footer {
+  background-color: #1f2937;
+  margin-top: auto;
+  padding: 1.25rem 0;
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.75rem;
+  border-top: 1px solid #374151;
+}
